@@ -177,7 +177,7 @@ mvn -v
 ```
 3，安装git
 
-http://blog.csdn.net/u013372487/article/details/51263093
+[Centos6.8安装git](http://blog.csdn.net/u013372487/article/details/51263093)
 
 ### 安装Sentry
 
@@ -186,7 +186,9 @@ http://blog.csdn.net/u013372487/article/details/51263093
 2，新建一个Sentry数据库：
 ```
 create database sentry DEFAULT CHARACTER SET utf8;
+
 grant all on sentry.* TO 'root'@'%' IDENTIFIED BY 'root';
+
 flush privileges;
 ```
 3，下一步下一步完成安装
@@ -197,7 +199,7 @@ flush privileges;
 
 ### 完成以上工作之后，进行以下操作（按顺序操作，一定都要按照顺序执行）：
 
-https://github.com/liutianyuan/CDH/blob/master/CDH%E5%90%84%E7%A7%8D%E7%BB%84%E4%BB%B6%E9%9B%86%E6%88%90%E8%AE%A4%E8%AF%81%E5%92%8C%E6%8E%88%E6%9D%83%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE.md
+[配置相关服务](https://github.com/liutianyuan/CDH/blob/master/CDH%E5%90%84%E7%A7%8D%E7%BB%84%E4%BB%B6%E9%9B%86%E6%88%90%E8%AE%A4%E8%AF%81%E5%92%8C%E6%8E%88%E6%9D%83%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE.md)
 
 执行上述在每个服务的配置中执行
 
@@ -207,3 +209,28 @@ hue的配置中搜索：sqoop
 
 sqoop服务选择sqoop2
 
+### 编译
+
+执行上述所有操作之后，进入
+```
+/opt/cloudera/parcels/CDH-5.9.0-1.cdh5.9.0.p0.23/lib/hue
+```
+然后将hue文件夹备份，并clone我们的hue
+```
+mv hue hue.bak
+
+git clone hue
+```
+clone完成之后，进入hue文件夹，执行
+```
+make apps
+
+build/env/bin/python tools/app_reg/app_reg.py --install apps/collectioninfo
+
+build/env/bin/python tools/app_reg/app_reg.py --install apps/columnencrypt
+
+build/env/bin/python tools/app_reg/app_reg.py --install apps/httprequest
+```
+### 登录hue
+
+进入CDH的管理界面，选择hue，然后选择hueWEBUI，然后进入我们的hue界面，用户名：ladpadmin，密码：sunmnet123
