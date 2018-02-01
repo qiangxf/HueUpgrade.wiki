@@ -1,6 +1,6 @@
 ### 首先，确定我们的两个安装包：
-
-![安装包图片](https://github.com/qiangxf/HueUpgrade/blob/master/%E5%AE%89%E8%A3%85%E5%8C%85.png)
+* hue.zip（这个包也可以从我们的git仓库下载，具体链接我会发给你）
+* huetool.zip
 
 ### 然后，在CDH的管理界面停止hue的服务：
 
@@ -147,5 +147,63 @@ sh depoly_ldap.sh
 ```
 yum install ant asciidoc cyrus-sasl-devel cyrus-sasl-gssapi cyrus-sasl-plain gcc gcc-c++ krb5-devel libffi-devel libxml2-devel libxslt-devel make mysql mysql-devel openldap-devel python-devel sqlite-devel gmp-devel
 ```
+2，安装maven
+```
+cd /usr/local/src/
 
+wget http://mirrors.hust.edu.cn/apache/maven/maven-3/3.1.1/binaries/apache-maven-3.1.1-bin.tar.gz
+
+tar zxf apache-maven-3.1.1-bin.tar.gz
+
+mv apache-maven-3.1.1 /usr/local/maven3
+
+再配置相关的环境变量
+
+vi /etc/profile
+
+#在适当的位置添加
+
+export M2_HOME=/usr/local/maven3
+
+export PATH=$PATH:$JAVA_HOME/bin:$M2_HOME/bin
+
+最后保存并使配置生效
+
+source /etc/profile
+
+验证mvn
+
+mvn -v
+```
+3，安装git
+
+http://blog.csdn.net/u013372487/article/details/51263093
+
+### 安装Sentry
+
+1，进入CDH的主界面，选择“添加服务”-->“Sentry服务”
+
+2，新建一个Sentry数据库：
+```
+create database sentry DEFAULT CHARACTER SET utf8;
+grant all on sentry.* TO 'root'@'%' IDENTIFIED BY 'root';
+flush privileges;
+```
+3，下一步下一步完成安装
+
+### 安装Sqoop2
+
+安装方式和安装Sentry同理，不过不需要创建数据库
+
+### 完成以上工作之后，进行以下操作（按顺序操作，一定都要按照顺序执行）：
+
+https://github.com/liutianyuan/CDH/blob/master/CDH%E5%90%84%E7%A7%8D%E7%BB%84%E4%BB%B6%E9%9B%86%E6%88%90%E8%AE%A4%E8%AF%81%E5%92%8C%E6%8E%88%E6%9D%83%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE.md
+
+执行上述在每个服务的配置中执行
+
+补充上述操作：
+
+hue的配置中搜索：sqoop
+
+sqoop服务选择sqoop2
 
