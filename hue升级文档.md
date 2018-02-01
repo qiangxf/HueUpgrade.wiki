@@ -233,4 +233,6 @@ build/env/bin/python tools/app_reg/app_reg.py --install apps/httprequest
 ```
 ### 登录hue
 
-进入CDH的管理界面，选择hue，然后选择hueWEBUI，然后进入我们的hue界面，用户名：ladpadmin，密码：sunmnet123
+进入CDH的管理界面，选择hue，然后选择hueWEBUI，然后进入我们的hue界面
+
+用户名：ladpadmin，密码：sunmnet123
